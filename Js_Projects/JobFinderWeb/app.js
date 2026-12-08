@@ -29,3 +29,26 @@ if (themeBtn) {
         setThemeIcon();
     });
 }
+
+// Mobile Menu
+
+function closeMenu(){
+    if(!navLinks || !menuBtn) return;
+    navLinks.classList.remove("active");
+    menuBtn.textContent = "☰";
+}
+
+if ( menuBtn && navLinks){
+    menuBtn.addEventListener("click", function(){
+        navLinks.classList.toggle("active");
+        menuBtn.textContent = navLinks.classList.contains("active") ? "✕" : "☰";
+     });
+
+     navLinks.querySelectorAll("a").forEach(function (link){
+        link.addEventListener("click",closeMenu);
+     });
+
+     window.addEventListener("resize", function () {
+        if (window.innerWidth > 768) closeMenu();
+     });
+}

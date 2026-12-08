@@ -2151,19 +2151,11 @@ select:focus-visible {
          display: block; 
         }
     .nav-actions {
-         display: flex; 
+         display: flex;
+         margin-left: auto; 
         }
     .nav-actions .login-btn,
     .nav-actions .register-btn { 
         display: none; 
     }
 }
-
-@media (max-width: 768px) {
-    .mobile-only { display: block; }
-    .navbar { gap: 10px; }
-    .nav-actions { display: flex; margin-left: auto; }
-    .nav-actions .login-btn,
-    .nav-actions .register-btn { display: none; }
-}
-
