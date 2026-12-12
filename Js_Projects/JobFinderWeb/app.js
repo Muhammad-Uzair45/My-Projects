@@ -52,3 +52,38 @@ if ( menuBtn && navLinks){
         if (window.innerWidth > 768) closeMenu();
      });
 }
+
+// Helpers
+
+function safeParse(key, fallback){
+    try {
+        const value = JSON.parse(localStorage.getItem(key));
+        return value ?? fallback;
+    } catch  {
+        return fallback;
+    }
+}
+
+// escapeHtml
+
+function escapeHtml(text){
+    const div = document.createElement("div");
+    div.textContent = text ?? "" ;
+    return div.innerHTML;
+}
+
+// formatType
+
+function formatType(type){
+    return (type || "full_time")
+    .replace(/_/g , "")
+    .replace(/\b\w/g , function (c){
+        return c.toUpperCase()
+    });
+}
+
+// showMessage
+
+function showMessage(container,text){
+    container.innerHTML = `<p class = "status-message>${escapeHtml(text)}</p>`
+}
